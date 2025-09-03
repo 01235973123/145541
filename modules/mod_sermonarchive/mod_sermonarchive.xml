@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" version="4.0.0" client="site" method="upgrade">
+	<name>MOD_SERMONARCHIVE</name>
+	<author>Thomas Hunziker, Rajesh K</author>
+	<creationDate>2021-09-08</creationDate>
+	<copyright>© 2022</copyright>
+	<authorEmail>admin@sermonspeaker.net</authorEmail>
+	<authorUrl>http://www.sermonspeaker.net</authorUrl>
+	<version>6.0.0</version>
+	<license>http://www.gnu.org/licenses/gpl.html</license>
+	<description>MOD_SERMONARCHIVE_XML_DESCRIPTION</description>
+	<files>
+		<filename module="mod_sermonarchive">mod_sermonarchive.php</filename>
+		<filename>mod_sermonarchive.xml</filename>
+		<filename>helper.php</filename>
+		<folder>language</folder>
+		<folder>tmpl</folder>
+	</files>
+	<updateservers>
+		<server type="extension" priority="1" name="SermonSpeaker.net">
+			https://www.sermonspeaker.net/update/mod_sermonarchive.xml
+		</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="archive_count"
+					type="text"
+					label="MOD_SERMONARCHIVE_PARAM_COUNT"
+					description="MOD_SERMONARCHIVE_PARAM_COUNT_DESC"
+					default=""
+				/>
+				<field
+					name="archive_switch"
+					type="list"
+					label="MOD_SERMONARCHIVE_PARAM_SWITCH"
+					default="month"
+				>
+					<option value="month">MOD_SERMONARCHIVE_PARAM_MONTH</option>
+					<option value="year">MOD_SERMONARCHIVE_PARAM_YEAR</option>
+				</field>
+				<field
+					name="sermon_cat"
+					type="category"
+					label="MOD_SERMONARCHIVE_PARAM_CATEGORY_SERMON_LABEL"
+					extension="com_sermonspeaker.sermons"
+					show_root="true"
+				/>
+				<field
+					name="state"
+					type="radio"
+					label="MOD_SERMONARCHIVE_FIELD_STATE_LABEL"
+					class="btn-group"
+					default="1"
+					>
+					<option value="2">JARCHIVED</option>
+					<option value="1">JPUBLISHED</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+						name="layout"
+						type="modulelayout"
+						label="JFIELD_ALT_LAYOUT_LABEL"
+						class="form-select"
+						validate="moduleLayout"
+				/>
+
+				<field
+						name="moduleclass_sfx"
+						type="textarea"
+						label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+						rows="3"
+						validate="CssIdentifier"
+				/>
+
+				<field
+						name="cache"
+						type="list"
+						label="COM_MODULES_FIELD_CACHING_LABEL"
+						default="1"
+						filter="integer"
+						validate="options"
+				>
+					<option value="1">JGLOBAL_USE_GLOBAL</option>
+					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+
+				<field
+						name="cache_time"
+						type="number"
+						label="COM_MODULES_FIELD_CACHE_TIME_LABEL"
+						default="900"
+						filter="integer"
+				/>
+
+				<field
+						name="cachemode"
+						type="hidden"
+						default="static"
+				>
+					<option value="static"></option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

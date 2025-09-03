@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="menuitem" label="PLG_SYSTEM_HEADTAG_FIELDSET_MENUITEM_LABEL">
+        <field name="disabled" type="checkbox" value="1" label="PLG_SYSTEM_HEADTAG_DISABLED_LABEL" description="PLG_SYSTEM_HEADTAG_DISABLED_DESC" />
+        <field name="menuitem" type="menuitem" multiple="true"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_MENUITEM_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_MENUITEM_DESC" />
+        <field name="children" type="checkbox" value="1" label="PLG_SYSTEM_HEADTAG_CHILDREN_LABEL" description="PLG_SYSTEM_HEADTAG_CHILDREN_DESC" />
+    </fieldset>
+    <fieldset name="rule" label="PLG_SYSTEM_HEADTAG_FIELDSET_RULE_LABEL">
+        <field name="type" type="list" default=""
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_TYPE_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_TYPE_DESC">
+            <option value="">PLG_SYSTEM_HEADTAG_CHOOSE_TYPE</option>
+            <option value="script">PLG_SYSTEM_HEADTAG_TYPE_SCRIPT</option>
+            <option value="scriptdeclaration">PLG_SYSTEM_HEADTAG_TYPE_SCRIPTDECLARATION</option>
+            <option value="stylesheet">PLG_SYSTEM_HEADTAG_TYPE_STYLESHEET</option>
+            <option value="styledeclaration">PLG_SYSTEM_HEADTAG_TYPE_STYLEDECLARATION</option>
+            <option value="customtag">PLG_SYSTEM_HEADTAG_TYPE_CUSTOM</option>
+        </field>
+        <field name="script_stylesheet" type="text" showon="type:script[OR]type:stylesheet"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_SCRIPT_STYLESHEET_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_SCRIPT_STYLESHEET_DESC"
+            hint="PLG_SYSTEM_HEADTAG_SUBFORM_SCRIPT_STYLESHEET_HINT"
+        />
+        <field name="script_options" type="checkboxes" showon="type:script"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_SCRIPT_OPTIONS_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_SCRIPT_OPTIONS_DESC"
+        >
+            <option value="defer">defer</option>
+            <option value="async">async</option>
+        </field>
+        <field name="mediaversion" type="checkbox" showon="type:script[OR]type:stylesheet"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_MEDIA_OPTIONS_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_MEDIA_OPTIONS_DESC"
+        />
+        <field type="text" name="conditional" showon="type:script[OR]type:stylesheet"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_CONDITIONAL_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_CONDITIONAL_DESC"
+        />
+        <field name="declaration_custom" type="textarea" rows="3" cols="80" showon="type:scriptdeclaration[OR]type:styledeclaration[OR]type:customtag"
+            filter="raw"        
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_DECLARATION_CUSTOM_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_DECLARATION_CUSTOM_DESC"
+            hint="PLG_SYSTEM_HEADTAG_SUBFORM_DECLARATION_CUSTOM_HINT"
+        />
+        <field name="loadframework" type="text" showon="type:script[OR]type:stylesheet"
+            label="PLG_SYSTEM_HEADTAG_SUBFORM_LOADFRAMEWORK_LABEL"
+            description="PLG_SYSTEM_HEADTAG_SUBFORM_LOADFRAMEWORK_DESC"
+        />
+    </fieldset>
+</form>

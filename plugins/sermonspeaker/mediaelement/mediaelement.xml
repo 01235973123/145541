@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" version="4.0.0" group="sermonspeaker" method="upgrade">
+	<name>plg_sermonspeaker_mediaelement</name>
+	<author>Thomas Hunziker</author>
+	<creationDate>2024-04-15</creationDate>
+	<copyright>© 2024</copyright>
+	<license>http://www.gnu.org/licenses/gpl.html</license>
+	<authorEmail>admin@sermonspeaker.net</authorEmail>
+	<authorUrl>http://www.sermonspeaker.net</authorUrl>
+	<version>6.1.1</version>
+	<description>PLG_SERMONSPEAKER_MEDIAELEMENT_XML_DESCRIPTION</description>
+	<files>
+		<filename plugin="mediaelement">mediaelement.php</filename>
+		<folder>language</folder>
+	</files>
+	<media destination="plg_sermonspeaker_mediaelement" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+	<updateservers>
+		<server type="extension" priority="1" name="SermonSpeaker.net">
+			https://www.sermonspeaker.net/update/plg_sermonspeaker_mediaelement.xml
+		</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="autostart"
+					type="radio"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_AUTOSTART_LABEL"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="fileprio"
+					type="list"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_FILEPRIO_LABEL"
+					description="PLG_SERMONSPEAKER_COMMON_FIELD_FILEPRIO_DESC"
+					default="0"
+				>
+					<option value="1">Video</option>
+					<option value="0">Audio</option>
+				</field>
+
+				<field
+					name="filetoggle"
+					type="radio"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_FILETOGGLE_LABEL"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="responsive"
+					type="radio"
+					label="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_RESPONSIVE_LABEL"
+					description="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_RESPONSIVE_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="awidth"
+					type="number"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_AWIDTH_LABEL"
+					default="600"
+					filter="integer"
+					showon="responsive:0"
+				/>
+
+				<field
+					name="aheight"
+					type="number"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_AHEIGHT_LABEL"
+					default="40"
+					filter="integer"
+					showon="responsive:0"
+				/>
+
+				<field
+					name="vwidth"
+					type="number"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_VWIDTH_LABEL"
+					default="600"
+					filter="integer"
+					showon="responsive:0"
+				/>
+
+				<field
+					name="vheight"
+					type="number"
+					label="PLG_SERMONSPEAKER_COMMON_FIELD_VHEIGHT_LABEL"
+					default="300"
+					filter="integer"
+					showon="responsive:0"
+				/>
+
+				<field
+					name="speedplugin"
+					type="radio"
+					label="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_SPEEDPLUGIN_LABEL"
+					description="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_SPEEDPLUGIN_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="skipback"
+					type="radio"
+					label="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_SKIPBACKPLUGIN_LABEL"
+					description="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_SKIPBACKPLUGIN_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="jumpforward"
+					type="radio"
+					label="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_JUMPFORWARDPLUGIN_LABEL"
+					description="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_JUMPFORWARDPLUGIN_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="skipjumpinterval"
+					type="text"
+					label="PLG_SERMONSPEAKER_MEDIAELEMENT_FIELD_SKIPJUMPINTERVAL_LABEL"
+					filter="integer"
+					validate="number"
+					default="30"
+					showon="jumpforward:1[OR]skipback:1"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

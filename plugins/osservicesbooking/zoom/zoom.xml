@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="2.16.0" type="plugin" group="osservicesbooking" method="upgrade">
+    <name>OS Services Booking - Zoom</name>
+    <author>Ossolution</author>
+    <creationDate>2024-05-07</creationDate>
+    <copyright>Copyright 2010 - 2024 Ossolution Team</copyright>
+    <license>https://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+    <authorEmail>tuanpn@joomdonation.com</authorEmail>
+    <authorUrl>https://joomdonation.com</authorUrl>
+    <version>2.16.0</version>
+    <description>This plugin is used to create Zoom link.</description>
+    <files>
+        <filename plugin="zoom">zoom.php</filename>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="zoom_meeting_id" type="text" size="60" default="" label="Zoom meeting ID" />
+                <field name="zoom_webinar_id" type="text" size="60" default="" label="Zoom Webinar ID" />
+				<field
+                        name="zoom_jwt"
+                        type="text"
+                        class="input-xxlarge"
+                        label="Zoom JWT ID"
+                        description="Enter your Zoom JWT ID from the zoom app store"
+                />
+            </fieldset>
+        </fields>
+    </config>            
+</extension>

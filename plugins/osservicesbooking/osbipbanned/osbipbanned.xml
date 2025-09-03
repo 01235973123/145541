@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="2.22.2" type="plugin" group="osservicesbooking" method="upgrade">
+	<name>OS Services Booking - IP Banned</name>
+	<author>Ossolution Team</author>
+	<creationDate>Dec 2021</creationDate>
+	<copyright>Ossolution Team</copyright>
+	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<authorEmail>services@joomdonation.com</authorEmail>
+	<authorUrl>www.joomdonation.com</authorUrl>
+	<version>2.22.2</version>
+	<description>This plugin is used to setup banned IP addresses</description>
+	<files>
+		<filename plugin="osbipbanned">osbipbanned.php</filename>
+	</files>
+	<config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="ip_addresses"
+                       type="textarea"
+                       class="input-medium form-control"
+                       default=""
+                       description="Please enter banned IP addresses, each address on one line"
+                       label="IP Addresses" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

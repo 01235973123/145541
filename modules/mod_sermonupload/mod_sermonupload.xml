@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" version="4.0.0" client="site" method="upgrade">
+	<name>MOD_SERMONUPLOAD</name>
+	<author>Thomas Hunziker</author>
+	<creationDate>2021-09-08</creationDate>
+	<copyright>© 2022</copyright>
+	<authorEmail>admin@sermonspeaker.net</authorEmail>
+	<authorUrl>http://www.sermonspeaker.net</authorUrl>
+	<version>6.0.0</version>
+	<license>http://www.gnu.org/licenses/gpl.html</license>
+	<description>MOD_SERMONUPLOAD_XML_DESCRIPTION</description>
+	<files>
+		<filename module="mod_sermonupload">mod_sermonupload.php</filename>
+		<filename>mod_sermonupload.xml</filename>
+		<filename>helper.php</filename>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+	</files>
+	<updateservers>
+		<server type="extension" priority="1" name="SermonSpeaker.net">https://www.sermonspeaker.net/update/mod_sermonupload.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="types"
+					type="list"
+					label="MOD_SERMONUPLOAD_FIELD_TYPES_LABEL"
+					description="MOD_SERMONUPLOAD_FIELD_TYPES_DESC"
+					multiple="true"
+					>
+					<option value="audio">MOD_SERMONUPLOAD_FIELD_TYPES_OPTION_AUDIO</option>
+					<option value="video">MOD_SERMONUPLOAD_FIELD_TYPES_OPTION_VIDEO</option>
+					<option value="addfile">MOD_SERMONUPLOAD_FIELD_TYPES_OPTION_ADDFILE</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="layout"
+					type="modulelayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+					class="form-select"
+					validate="moduleLayout"
+					default="_:default"
+				/>
+
+				<field
+					name="moduleclass_sfx"
+					type="textarea"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+					rows="3"
+					validate="CssIdentifier"
+				/>
+				<field
+					name="cache"
+					type="list"
+					label="COM_MODULES_FIELD_CACHING_LABEL"
+					default="1"
+					filter="integer"
+					validate="options"
+				>
+					<option value="1">JGLOBAL_USE_GLOBAL</option>
+					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+
+				<field
+					name="cache_time"
+					type="number"
+					label="COM_MODULES_FIELD_CACHE_TIME_LABEL"
+					default="900"
+					filter="integer"
+				/>
+
+				<field
+					name="cachemode"
+					type="hidden"
+					default="static"
+				>
+					<option value="static"></option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

@@ -1,0 +1,29 @@
+/*
+ * MOD_IC_EVENT_LIST
+ * iCagenda by JoomliC
+ * iCrounded css file for iCagenda event list module
+ *
+ * @layout		icrounded - RTL
+ * @author		Lyr!C (JoomliC) - https://www.icagenda.com
+ * @version		3.2 2015-02-04
+ * @since		3.0
+ */
+
+
+/*
+ * EVENT LIST STYLES
+ */
+
+.ic-col {
+	float: right;
+	margin: 0.16% 0.32% 0.16% 0;
+}
+
+.icrounded_eventlist .ic-date-img-box {
+	float: right;
+	margin: 4px 4px 4px 6px;
+}
+
+.icrounded_eventlist .ic-date-div {
+	float: right;
+}

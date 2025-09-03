@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extension type="package" version="4.0.0" method="upgrade">
+	<name>SermonSpeaker Package</name>
+	<author>Thomas Hunziker</author>
+	<creationDate>2024-04-15</creationDate>
+	<copyright>© 2024</copyright>
+	<authorEmail>admin@sermonspeaker.net</authorEmail>
+	<authorUrl>http://www.sermonspeaker.net</authorUrl>
+	<version>6.1.6</version>
+	<license>http://www.gnu.org/licenses/gpl.html</license>
+	<packagename>sermonspeaker</packagename>
+	<url>http://www.sermonspeaker.net</url>
+	<packager>Thomas Hunziker</packager>
+	<packagerurl>http://www.sermonspeaker.net</packagerurl>
+	<description>SermonSpeaker Packages</description>
+	<update>http://www.sermonspeaker.net/update/package.xml</update>
+	<files>
+		<folder type="component" id="com_sermonspeaker">com_sermonspeaker</folder>
+		<folder type="module" id="mod_latestsermons" client="site">mod_latestsermons</folder>
+		<folder type="module" id="mod_related_sermons" client="site">mod_related_sermons</folder>
+		<folder type="module" id="mod_sermonarchive" client="site">mod_sermonarchive</folder>
+		<folder type="module" id="mod_sermoncast" client="site">mod_sermoncast</folder>
+		<folder type="module" id="mod_sermonspeaker" client="site">mod_sermonspeaker</folder>
+		<folder type="module" id="mod_sermonspeaker" client="administrator">mod_sermonspeaker_admin</folder>
+		<folder type="module" id="mod_sermonupload" client="site">mod_sermonupload</folder>
+		<folder type="module" id="mod_sermonspeaker_categories" client="site">mod_sermonspeaker_categories</folder>
+		<folder type="plugin" id="sermonspeaker" group="content">plg_content_sermonspeaker</folder>
+		<folder type="plugin" id="sermonspeaker" group="editors-xtd">plg_editors_xtd_sermonspeaker</folder>
+		<folder type="plugin" id="sermonspeaker" group="finder">plg_finder_sermonspeaker</folder>
+		<folder type="plugin" id="sermonspeaker" group="quickicon">plg_quickicon_sermonspeaker</folder>
+		<folder type="plugin" id="sermonspeaker" group="search">plg_search_sermonspeaker</folder>
+		<folder type="plugin" id="mediaelement" group="sermonspeaker">plg_sermonspeaker_mediaelement</folder>
+	</files>
+	<updateservers>
+		<server type="collection" priority="1" name="SermonSpeaker.net">https://www.sermonspeaker.net/update/package.xml</server>
+	</updateservers>
+</extension>

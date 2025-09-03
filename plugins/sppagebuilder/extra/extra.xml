@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.9" type="plugin" group="sppagebuilder" method="upgrade">
+	<name>Extra Addons LITE Plugin - SP Page Builder</name>
+	<author>WarpTheme</author>
+	<creationDate>July 04 2018</creationDate>
+    <copyright>Copyright (C) 2015 - 2024 WarpTheme. All rights reserved.</copyright>
+    <license>http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later</license>
+	<authorEmail>info@warptheme.com</authorEmail>
+	<authorUrl>https://warptheme.com</authorUrl>
+    <version>1.3.0</version>
+    <description>
+	 <![CDATA[25+ Extra Add-ons for SP PageBuilder. A library of unique Extra Addons to add more functionality and flexibility to your
+favorite SP Page Builder. <a href="http://demo.warptheme.com/joomla/pagebuilder/" target="_blank">Demo</a> | <a href="https://warptheme.com/extra-add-on-documentation/" target="_blank">Documentation</a></p>	  
+    ]]>	    
+    </description>	
+
+	<files>
+		<filename plugin="extra">extra.php</filename>
+		<folder plugin="extra">addons</folder>
+	</files>
+</extension>

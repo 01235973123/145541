@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.8" type="plugin" group="system" method="upgrade">
+  <name>PLG_SYSTEM_EXTRAASSETS</name>
+  <author>WarpTheme.com</author>
+  <creationDate>February 2020</creationDate>
+  <copyright>Copyright (C) 2015 - 2024 WarpTheme. All rights reserved.</copyright>
+  <license>http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later</license>
+  <authorEmail>info@warptheme.com</authorEmail>
+  <authorUrl>www.warptheme.com</authorUrl>
+  <version>1.1.1</version>
+    <description>PLG_SYSTEM_EXTRAASSETS_DESC</description>	
+
+  <files>
+    <filename plugin="uikitassets">uikitassets.php</filename>
+	<folder>language</folder>
+  </files>
+	<media destination="plg_system_uikitassets" folder="media">
+		<folder>js</folder>
+		<folder>css</folder>
+	</media>
+  <config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="uikit_assets" type="radio" default="0"
+					label="Enable Uikit Framework"
+					layout="joomla.form.field.radio.switcher"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="uikit_assets_globally" type="radio" default="0"
+					label="Load Uikit Globally"
+					layout="joomla.form.field.radio.switcher"
+					description="Enable this option to load the Uikit framework globally."
+					showon="uikit_assets:1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>        
+				<field name="uikit_icon" type="radio" default="0"
+					label="Enable Uikit Icons"
+					layout="joomla.form.field.radio.switcher"
+					showon="uikit_assets:1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>              
+			</fieldset>
+		</fields>
+	</config>
+</extension>

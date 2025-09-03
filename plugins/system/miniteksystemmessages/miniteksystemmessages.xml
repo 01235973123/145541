@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.0" type="plugin" group="system" method="upgrade">
+	<name>System - Minitek System Messages</name>
+	<author>Minitek.gr</author>
+	<creationDate>August 2017</creationDate>
+	<copyright>Copyright (C) 2011 - 2023 Minitek.gr. All rights reserved.</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<authorUrl>https://www.minitek.gr</authorUrl>
+	<version>5.0.1</version>
+	<description>An unobtrusive notification system for Joomla system messages.</description>
+
+	<media destination="plg_system_miniteksystemmessages" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+		<filename>index.html</filename>
+	</media>
+
+	<files>
+		<folder>admin</folder>
+		<filename plugin="miniteksystemmessages">miniteksystemmessages.php</filename>
+		<filename>index.html</filename>
+	</files>
+
+	<languages>
+		<language tag="en-GB">plg_system_miniteksystemmessages.ini</language>
+		<language tag="en-GB">plg_system_miniteksystemmessages.sys.ini</language>
+	</languages>
+
+	<updateservers>
+		<server type="extension" priority="1" name="System - Minitek System Messages"><![CDATA[https://update.minitek.gr/joomla-extensions/plg_system_miniteksystemmessages.xml]]></server>
+	</updateservers>
+
+	<config>
+
+		<fields
+			name="params"
+			addfieldpath="/plugins/system/miniteksystemmessages/admin/fields"
+			addfieldprefix="Joomla\Component\Actionlogs\Administrator\Field">
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_DISPLAY_SETTINGS" class="msm-admin">
+
+				<field
+					name="appendTo"
+					type="text"
+					default="body"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_APPEND_TO_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_APPEND_TO_DESC"
+				/>
+
+				<field
+					name="position"
+					type="list"
+					default="top-left"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_POSITION_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_POSITION_DESC"
+				>
+					<option value="top-left">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_TOP_LEFT</option>
+					<option value="top-right">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_TOP_RIGHT</option>
+					<option value="bottom-left">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_BOTTOM_LEFT</option>
+					<option value="bottom-right">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_BOTTOM_RIGHT</option>
+					<option value="center">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_CENTER</option>
+					<option value="" disabled="disabled">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_INLINE</option>
+				</field>
+
+				<field
+					name="layout"
+					type="list"
+					default="popups"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LAYOUT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LAYOUT_DESC"
+				>
+					<option value="popups">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_POPUPS</option>
+					<option value="" disabled="disabled">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_PANEL</option>
+				</field>
+
+				<field
+					name="theme"
+					type="list"
+					default="default"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_THEME_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_THEME_DESC"
+				>
+					<option value="default">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_DEFAULT</option>
+					<option value="compact">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_COMPACT</option>
+					<option value="" disabled="disabled">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_MINIMAL</option>
+				</field>
+
+				<field
+					name="icons"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ICONS_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ICONS_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="spacing"
+					type="number"
+					default="10"
+					filter="integer"
+					min="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SPACING_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SPACING_DESC"
+				/>
+
+				<field
+					name="closer"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_CLOSE_ALL_BUTTON_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_CLOSE_ALL_BUTTON_DESC"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+
+			</fieldset>
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_COLORS" class="msm-admin">
+
+				<field type="separator" text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SEPARATOR_MESSAGE_COLORS" />
+
+				<field
+					name="message_color"
+					type="color"
+					default="#0ec47d"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_DESC"
+				/>
+
+				<field
+					name="message_text"
+					type="color"
+					default="#ffffff"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_DESC"
+					showon="theme:default[OR]theme:compact"
+				/>
+
+				<field type="separator" text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SEPARATOR_INFO_COLORS" />
+
+				<field
+					name="info_color"
+					type="color"
+					default="#00b1fe"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_DESC"
+				/>
+
+				<field
+					name="info_text"
+					type="color"
+					default="#ffffff"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_DESC"
+					showon="theme:default[OR]theme:compact"
+				/>
+
+				<field type="separator" text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SEPARATOR_WARNING_COLORS" />
+
+				<field
+					name="warning_color"
+					type="color"
+					default="#ffc107"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_DESC"
+				/>
+
+				<field
+					name="warning_text"
+					type="color"
+					default="#555555"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_DESC"
+					showon="theme:default[OR]theme:compact"
+				/>
+
+				<field type="separator" text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SEPARATOR_ERROR_COLORS" />
+
+				<field
+					name="error_color"
+					type="color"
+					default="#f76860"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_COLOR_DESC"
+				/>
+
+				<field
+					name="error_text"
+					type="color"
+					default="#ffffff"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_TEXT_DESC"
+					showon="theme:default[OR]theme:compact"
+				/>
+
+			</fieldset>
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_BEHAVIOR" class="msm-admin">
+
+				<field
+					name="insert"
+					type="list"
+					default="before"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_INSERT_NEW_MESSAGE_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_INSERT_NEW_MESSAGE_DESC"
+				>
+					<option value="before">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_BEFORE</option>
+					<option value="after">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_AFTER</option>
+				</field>
+
+				<field
+					name="pool"
+					type="number"
+					default="0"
+					filter="integer"
+					min="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_POOL_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_POOL_DESC"
+				/>
+
+				<field
+					name="sticky"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_STICKY_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_STICKY_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="life"
+					type="number"
+					default="3000"
+					filter="integer"
+					min="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LIFE_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LIFE_DESC"
+					showon="sticky:0"
+				/>
+
+				<field
+					name="progressbar"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_PROGRESS_BAR_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_PROGRESS_BAR_DESC"
+					showon="sticky:0"
+				/>
+
+				<field
+					name="pauseOnHover"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_PAUSE_ON_HOVER_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_PAUSE_ON_HOVER_DESC"
+					showon="sticky:0"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="effect"
+					type="list"
+					default="fade"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EFFECT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EFFECT_DESC"
+				>
+					<option value="fade">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_FADE</option>
+					<option value="slide">PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_OPTION_SLIDE</option>
+				</field>
+
+				<field
+					name="easing"
+					type="list"
+					default="linear"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EASING_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EASING_DESC"
+				>
+					<option value="linear">linear</option>
+					<option value="ease">ease</option>
+					<option value="ease-in">ease-in</option>
+					<option value="ease-out">ease-out</option>
+					<option value="ease-in-out">ease-in-out</option>
+				</field>
+
+				<field
+					name="effectDuration"
+					type="number"
+					default="250"
+					filter="integer"
+					min="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EFFECT_DURATION_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_EFFECT_DURATION_DESC"
+				/>
+
+				<field
+					name="group_messages"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_GROUP_MESSAGES_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_GROUP_MESSAGES_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+			</fieldset>
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_BASIC_MESSAGES" class="msm-admin">
+
+				<field
+					type="alertbox"
+					alert="info"
+					icon="info-circle"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_INFO"
+					text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_BASIC_MESSAGES_DESC"
+				/>
+
+				<field
+					name="enable_frontend"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ENABLE_IN_FRONTEND_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ENABLE_IN_FRONTEND_DESC"
+					disabled="disabled"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="enable_backend"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ENABLE_IN_BACKEND_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ENABLE_IN_BACKEND_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+			</fieldset>
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_USER_MESSAGES" class="msm-admin">
+
+				<field
+					name="enable_login_message"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGIN_MESSAGE_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGIN_MESSAGE_DESC"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+
+				<field
+					type="spacer"
+					hr="true"
+					class="msm-spacer"
+				/>
+
+				<field
+					name="enable_session_expiration"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SESSION_EXPIRATION_MESSAGE_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_SESSION_EXPIRATION_MESSAGE_DESC"
+				/>
+
+				<field
+					name="redirect_session_expiration"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_REDIRECT_SESSION_EXPIRATION_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_REDIRECT_SESSION_EXPIRATION_DESC"
+				/>
+
+				<field
+					type="spacer"
+					hr="true"
+					class="msm-spacer"
+				/>
+
+				<field
+					name="enable_logged_users"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGGED_USERS_COUNT_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGGED_USERS_COUNT_DESC"
+				/>
+
+				<field
+					name="logged_users_access"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGGED_USERS_ACCESS_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_LOGGED_USERS_ACCESS_DESC"
+				/>
+
+			</fieldset>
+
+			<fieldset name="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_ACTIONSLOG_MESSAGES" class="msm-admin">
+
+				<field
+					type="alertbox"
+					alert="info"
+					icon="info-circle"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_INFO"
+					text="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_DESC"
+				/>
+
+				<field
+					name="enable_actions_log"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_MESSAGES_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_MESSAGES_DESC"
+				/>
+
+				<field
+					name="actions_log_extensions"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_EXTENSIONS_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_EXTENSIONS_DESC"
+				/>
+
+				<field
+					name="actions_log_access"
+					type="profeature"
+					class="info"
+					default="0"
+					label="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_ACCESS_LABEL"
+					description="PLG_SYSTEM_MINITEKSYSTEMMESSAGES_CONFIG_ACTIONS_LOG_ACCESS_DESC"
+				/>
+
+			</fieldset>
+
+		</fields>
+
+	</config>
+
+</extension>
